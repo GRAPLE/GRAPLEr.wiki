@@ -1,4 +1,4 @@
-Welcome to GRAPLEr!
+## Welcome to GRAPLEr!
 
 GRAPLEr brings the power of distributing computing to the fingertips of lake ecology modelers. It is a Web Service that allows you to submit batches of GLM (General Lake Model) simulations to a distributed computing system, directly from your R/Rstudio environment. 
 
