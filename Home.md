@@ -4,7 +4,7 @@ GRAPLEr brings the power of distributing computing to the fingertips of lake eco
 
 GRAPLEr has been developed as a collaboration between researchers in PRAGMA and GLEON, with support from a supplement the the PRAGMA award (NSF OCI-1234983). For additional information, contact Renato Figueiredo (renato at acis.ufl.edu), Cayelan Carey (cayelan at vt.edu) or Paul Hanson (pchanson at wisc.edu)
 
-You can use the following commands to get started using GRAPLEr in your R environment (these are extracted from a project EDDIE module used in a workshop at GLEON17)
+You can use the following commands to get started using GRAPLEr in your R environment; these are an excerpt from a [project EDDIE module used in a workshop at GLEON17](http://www.acis.ufl.edu/~renato/graple/LakeModelingModule_28Sep15.R)
 
 ### Install glmtools:
 
