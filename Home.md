@@ -8,9 +8,9 @@ To get started using GRAPLEr in your R environment:
 
 Install glmtools:
 
- install.packages('glmtools', repos=c('http://cran.rstudio.com', 'http://owi.usgs.gov/R'))
- library(glmtools)
- library(GLMr)
+install.packages('glmtools', repos=c('http://cran.rstudio.com', 'http://owi.usgs.gov/R'))
+library(glmtools)
+library(GLMr)
 
 Install GRAPLEr:
 
