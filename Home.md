@@ -17,8 +17,9 @@ You can use the following commands to get started using GRAPLEr in your R enviro
     install.packages("devtools")
     library("devtools")
     devtools::install_github("GRAPLE/GRAPLEr") 
-    library("bitops")
-    library("RCurl")
+    library(httr)
+    library(RCurl)
+    library(jsonlite)
     library("GrapleR")
 
 ### Copy a template file that comes with glmtools to a simulation directory:
@@ -30,30 +31,38 @@ You can use the following commands to get started using GRAPLEr in your R enviro
 
 ### Connect to the GRAPLEr Web service:
 
-    graplerURL<-"http://graple-service.cloudapp.net"
-    GrapleCheckService(graplerURL)  
-    # this will print a string that includes “I am alive, and at your service.” if everything went well.
+    graple <- new("Graple")
+    cat(graple@StatusMsg)
+    graple <- GrapleListPostProcessFilters(graple)
+    cat(graple@StatusMsg)
+    graple <- GrapleChkVersionCompatibility(graple)
+    cat(graple@StatusMsg)
+    # Each "cat" instruction prints the status of the preceding call.
 
 ### Configure a test batch of 100 simulations to send to GRAPLEr (replace the sim_folder path to your computer's path)
 
-    sim_folder<-'/Users/yourname/Desktop/GRAPLEr'
-    driverFileName="met_hourly.csv"
-    parameterName="AirTemp"
-    startValue=-2
-    endValue=2
-    numberOfIncrements=100
+    grapleExp1 <- new("Graple", ExpRootDir = "GRAPLE/ExpRoot/Exp1", ResultsDir = "GRAPLE/Results/Exp1", TempDir = tempdir())
+    grapleExp1 <- setExpName(grapleExp1, "BatchExperiment1")
+
 
 ### Start the simulations:
 
-    expId<-GrapleRunExperimentSweep(graplerURL, sim_folder, driverFileName, parameterName, startValue, endValue, numberOfIncrements)
+    grapleExp1 <- GrapleRunExperiment(grapleExp1);
+    cat(grapleExp1@StatusMsg)
 
 ### Check their status; repeat until the command returns a message that they are completed:
 
-    GrapleCheckExperimentCompletion(graplerURL, expId)
+    grapleExp1 <- GrapleCheckExperimentCompletion(grapleExp1)
+    while (grapleExp1@StatusMsg != '100.0% complete') {
+      Sys.sleep(5);
+      grapleExp1 <- GrapleCheckExperimentCompletion(grapleExp1) 
+      cat(grapleExp1@StatusMsg);
+    }
 
 ### Once complete, download results:
 
-    GrapleGetExperimentResults(graplerURL, expId)
+    grapleExp1 <- GrapleGetExperimentResults(grapleExp1);
+    cat(grapleExp1@StatusMsg);
 
 ### Plot two sample outputs:
 
