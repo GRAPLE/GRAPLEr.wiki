@@ -39,5 +39,5 @@ condor_q -analyze <job_ID>
 **Possible Solution:** Release all the held jobs and wait for them to get started again.
 
 ```
-condor_rm all
+condor_release -all
 ```
