@@ -46,4 +46,15 @@ condor_release -all
 
 **Possible Reason:** Submit node is out of disk space.
 
-**Possible Solution:** Delete old experiments and results to free up some space.
+**Possible Solution:** Delete old experiments and results from the disk to free up some space.
+
+## Something went wrong with a specific experiment that can't be handled?
+
+**Possible Solution:** Delete the experiment from MongoDB.
+
+```
+mongo
+> use grapleDB
+> db.grapleColl.find()
+> db.grapleColl.deleteOne({"key" : "<Experiment_Fingerprint>"})
+```
