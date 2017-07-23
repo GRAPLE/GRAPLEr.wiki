@@ -58,3 +58,7 @@ mongo
 > db.grapleColl.find()
 > db.grapleColl.deleteOne({"key" : "<Experiment_Fingerprint>"})
 ```
+
+## Invalid job_desc file
+
+`job_desc` file contains error, probably syntax error, or the number of simulations is larger than the maximum limit, which is currently 100,000 simulations.
